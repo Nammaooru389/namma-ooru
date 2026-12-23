@@ -243,9 +243,9 @@ const [imagePreview, setImagePreview] = useState('');
         imageUrl = old?.image_url || '';
       }
 
-      if (photo) {
-        imageUrl = await uploadPhoto(photo);
-      }
+      if (imageFile) {
+  imageUrl = await uploadPhoto(imageFile);
+}
 
       let result;
 
@@ -281,8 +281,8 @@ const [imagePreview, setImagePreview] = useState('');
       );
 
       setForm({ ...emptyForm });
-      setPhoto(null);
-      setPreview('');
+      setImageFile(null);
+      setImagePreview('');
       setEditingId(null);
 
       await loadPublic();
