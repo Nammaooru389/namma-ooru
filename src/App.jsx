@@ -674,6 +674,35 @@ const [imagePreview, setImagePreview] = useState('');
                 }
               />
             </label>
+            <label>
+  📸 ಫೋಟೋ ಸೇರಿಸಿ / Upload Photo
+
+  <input
+    type="file"
+    accept="image/*"
+    onChange={(e) => {
+      const file = e.target.files[0];
+      if (file) {
+        setImageFile(file);
+        setImagePreview(URL.createObjectURL(file));
+      }
+    }}
+  />
+</label>
+
+{imagePreview && (
+  <img
+    src={imagePreview}
+    alt="Preview"
+    style={{
+      width: '100%',
+      maxHeight: '220px',
+      objectFit: 'cover',
+      borderRadius: '12px',
+      marginTop: '10px'
+    }}
+  />
+)}
 
             <label>
               {t('ಫೋನ್ ಸಂಖ್ಯೆ', 'Phone number')}
