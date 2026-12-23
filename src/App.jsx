@@ -679,6 +679,7 @@ function selectPhoto(e) {
                   setForm({ ...form, phone: e.target.value })
                 }
               />
+            </label>
             <label>
   📸 ಫೋಟೋ ಸೇರಿಸಿ / Upload Photo
 
