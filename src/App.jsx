@@ -34,8 +34,9 @@ export default function App() {
   const [form, setForm] = useState(emptyForm);
   const [imageFile, setImageFile] = useState(null);
 const [imagePreview, setImagePreview] = useState('');
-  const [photo, setPhoto] = useState(null);
-  const [preview, setPreview] = useState('');
+  const setImageFile(null);setImagePreview('');
+  const
+setImageFile(null);setImagePreview(item.image_url || '');
   const [editingId, setEditingId] = useState(null);
 
   const [status, setStatus] = useState('');
@@ -161,36 +162,29 @@ const [imagePreview, setImagePreview] = useState('');
   }
 
   // Select photo
-  function selectPhoto(e) {
-    const file = e.target.files?.[0];
+  
+function selectPhoto(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
 
-    if (!file) return;
+  const allowed = ['image/jpeg', 'image/png', 'image/webp'];
 
-    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
-
-    if (!allowed.includes(file.type)) {
-      setStatus(t(
-        'JPG, PNG ಅಥವಾ WEBP ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ.',
-        'Please select JPG, PNG or WEBP.'
-      ));
-      e.target.value = '';
-      return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      setStatus(t(
-        'ಫೋಟೋ ಗಾತ್ರ 5 MB ಗಿಂತ ಕಡಿಮೆ ಇರಬೇಕು.',
-        'Photo must be smaller than 5 MB.'
-      ));
-      e.target.value = '';
-      return;
-    }
-
-    setPhoto(file);
-    setPreview(URL.createObjectURL(file));
-    setStatus('');
+  if (!allowed.includes(file.type)) {
+    setStatus('JPG, PNG ಅಥವಾ WEBP ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ.');
+    e.target.value = '';
+    return;
   }
 
+  if (file.size > 5 * 1024 * 1024) {
+    setStatus('ಫೋಟೋ ಗಾತ್ರ 5 MB ಗಿಂತ ಕಡಿಮೆ ಇರಬೇಕು.');
+    e.target.value = '';
+    return;
+  }
+
+  setImageFile(file);
+  setImagePreview(URL.createObjectURL(file));
+  setStatus('');
+}
   // Upload photo to Supabase Storage
   async function uploadPhoto(file) {
     const extension = file.name.split('.').pop()?.toLowerCase() || 'jpg';
@@ -673,38 +667,9 @@ const [imagePreview, setImagePreview] = useState('');
                   setForm({ ...form, area: e.target.value })
                 }
               />
-            </label>
-            <label>
-  📸 ಫೋಟೋ ಸೇರಿಸಿ / Upload Photo
-
-  <input
-    type="file"
-    accept="image/*"
-    onChange={(e) => {
-      const file = e.target.files[0];
-      if (file) {
-        setImageFile(file);
-        setImagePreview(URL.createObjectURL(file));
-      }
-    }}
-  />
-</label>
-
-{imagePreview && (
-  <img
-    src={imagePreview}
-    alt="Preview"
-    style={{
-      width: '100%',
-      maxHeight: '220px',
-      objectFit: 'cover',
-      borderRadius: '12px',
-      marginTop: '10px'
-    }}
-  />
-)}
-
-            <label>
+            </label>  
+          
+             <label>
               {t('ಫೋನ್ ಸಂಖ್ಯೆ', 'Phone number')}
               <input
                 required
@@ -715,61 +680,47 @@ const [imagePreview, setImagePreview] = useState('');
                   setForm({ ...form, phone: e.target.value })
                 }
               />
-            </label>
-
-            {/* PHOTO UPLOAD */}
             <label>
-              📷 {t('ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ', 'Choose photo')}
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={selectPhoto}
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  marginTop: 10,
-                  padding: 10,
-                  border: '1px solid #ddd',
-                  borderRadius: 10
-                }}
-              />
-              <small>
-                {t(
-                  'JPG, PNG, WEBP | ಗರಿಷ್ಠ 5 MB',
-                  'JPG, PNG, WEBP | Maximum 5 MB'
-                )}
-              </small>
-            </label>
+  📸 ಫೋಟೋ ಸೇರಿಸಿ / Upload Photo
 
-            {/* PHOTO PREVIEW */}
-            {preview && (
-              <div style={{ margin: '12px 0' }}>
-                <p>{t('ಫೋಟೋ Preview', 'Photo Preview')}</p>
+  <input
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    onChange={selectPhoto}
+  />
 
-                <img
-                  src={preview}
-                  alt="Selected listing"
-                  style={{
-                    width: '100%',
-                    maxHeight: 220,
-                    objectFit: 'cover',
-                    borderRadius: 12
-                  }}
-                />
+  <small>JPG, PNG, WEBP | ಗರಿಷ್ಠ 5 MB</small>
+</label>
 
-                <button
-                  type="button"
-                  className="lang"
-                  onClick={() => {
-                    setPhoto(null);
-                    setPreview('');
-                  }}
-                  style={{ marginTop: 8 }}
-                >
-                  {t('ಫೋಟೋ ತೆಗೆದುಹಾಕಿ', 'Remove photo')}
-                </button>
-              </div>
-            )}
+{imagePreview && (
+  <div style={{ margin: '12px 0' }}>
+    <p>ಫೋಟೋ Preview</p>
+
+    <img
+      src={imagePreview}
+      alt="Photo Preview"
+      style={{
+        width: '100%',
+        maxHeight: '250px',
+        objectFit: 'cover',
+        borderRadius: '12px'
+      }}
+    />
+
+    <button
+      type="button"
+      className="lang"
+      onClick={() => {
+        setImageFile(null);
+        setImagePreview('');
+      }}
+    >
+      ಫೋಟೋ ತೆಗೆದುಹಾಕಿ
+    </button>
+  </div>
+)}
+            
+                  
 
             {status && <p className="status">{status}</p>}
 
