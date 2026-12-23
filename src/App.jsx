@@ -146,8 +146,11 @@ const [imagePreview, setImagePreview] = useState('');
       const matchesSearch = text
         .toLowerCase()
         .includes(search.toLowerCase());
-
-      return matchesCategory && matchesSearch;
+return (
+  item.status === 'approved' &&
+  matchesCategory &&
+  matchesSearch
+);
     });
   }, [items, category, search]);
 
