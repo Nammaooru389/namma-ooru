@@ -620,8 +620,6 @@ function selectPhoto(e) {
                 ? t('ಮಾಹಿತಿ ತಿದ್ದುಪಡಿ', 'Edit listing')
                 : t('ಮಾಹಿತಿ ಸೇರಿಸಿ', 'Add a listing')}
             </h2>
-
-            <form onSubmit={submit}>
             <label>
               {t('ಶೀರ್ಷಿಕೆ', 'Title')}
               <input
