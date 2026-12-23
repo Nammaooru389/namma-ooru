@@ -34,9 +34,8 @@ export default function App() {
   const [form, setForm] = useState(emptyForm);
   const [imageFile, setImageFile] = useState(null);
 const [imagePreview, setImagePreview] = useState('');
-  const setImageFile(null);setImagePreview('');
-  const
-setImageFile(null);setImagePreview(item.image_url || '');
+  const [photo, setPhoto] = useState(null);
+  const [preview, setPreview] = useState('');
   const [editingId, setEditingId] = useState(null);
 
   const [status, setStatus] = useState('');
