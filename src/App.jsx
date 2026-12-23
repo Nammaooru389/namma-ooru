@@ -32,6 +32,8 @@ export default function App() {
   const [showAdmin, setShowAdmin] = useState(false);
 
   const [form, setForm] = useState(emptyForm);
+  const [imageFile, setImageFile] = useState(null);
+const [imagePreview, setImagePreview] = useState('');
   const [photo, setPhoto] = useState(null);
   const [preview, setPreview] = useState('');
   const [editingId, setEditingId] = useState(null);
